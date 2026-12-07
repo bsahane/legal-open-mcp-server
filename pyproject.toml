@@ -55,7 +55,7 @@ dependencies = [
 # Embedding backends are optional: without either, hybrid search degrades to
 # Postgres full-text only (EMBEDDING_PROVIDER=disabled).
 voyage = ["voyageai==0.3.2"]
-local = ["fastembed==0.4.2"]
+local = ["fastembed==0.9.1"]
 dev = [
     "pytest==8.4.1",
     "pytest-asyncio==1.0.0",
