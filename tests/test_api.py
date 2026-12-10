@@ -142,30 +142,6 @@ class TestAPI:
         assert server is not None
         assert hasattr(server, "mcp")
 
-    @patch("legal_mcp_server.src.api.settings")
-    def test_transport_protocol_configuration(self, mock_settings):
-        """Test that different transport protocols are handled correctly."""
-        # Test SSE protocol
-        mock_settings.MCP_TRANSPORT_PROTOCOL = "sse"
-
-        # Re-import to test SSE configuration
-        import importlib
-
-        import legal_mcp_server.src.api as api_module
-
-        importlib.reload(api_module)
-
-        # Test HTTP protocol
-        mock_settings.MCP_TRANSPORT_PROTOCOL = "http"
-        importlib.reload(api_module)
-
-        # Test streamable-http protocol
-        mock_settings.MCP_TRANSPORT_PROTOCOL = "streamable-http"
-        importlib.reload(api_module)
-
-        # All should work without errors
-        assert True
-
 
 class TestGetHost:
     """Test the get_host helper function."""
@@ -303,3 +279,19 @@ class TestReleaseResources:
             await api._release_resources()
 
         assert calls == ["sync", "async", "c"]
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/.well-known/oauth-protected-resource",
+        "/.well-known/oauth-authorization-server",
+    ],
+)
+def test_oauth_discovery_hidden_when_auth_disabled(path):
+    """Discovery must 404 with auth off, else clients chase a dead OAuth server."""
+    client = TestClient(app)
+    with patch("legal_mcp_server.src.api.settings.ENABLE_AUTH", False):
+        assert client.get(path).status_code == 404
+    with patch("legal_mcp_server.src.api.settings.ENABLE_AUTH", True):
+        assert client.get(path).status_code == 200

@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncGenerator, Callable, Optional
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -323,12 +323,24 @@ def get_host() -> str:
         return safe_default
 
 
+def _require_auth_enabled() -> None:
+    """404 the OAuth discovery docs when auth is off.
+
+    MCP clients (claude.ai, Claude Desktop) probe these to decide whether to
+    run an OAuth flow. Advertising them with auth disabled sends the client to
+    an authorization server that is not running, so the connection fails.
+    """
+    if not settings.ENABLE_AUTH:
+        raise HTTPException(status_code=404)
+
+
 @app.get("/.well-known/oauth-protected-resource", tags=["OAuth2"])
 async def well_known_oauth_protected_resource():
     """Return protected resource metadata endpoint.
 
     Returns metadata about this resource server as per RFC 8414.
     """
+    _require_auth_enabled()
     host = get_host()
     return {
         "resource": host,
@@ -352,6 +364,7 @@ async def well_known_oauth_authorization_server():
 
     Returns metadata about the authorization server as per RFC 8414.
     """
+    _require_auth_enabled()
     host = get_host()
     return {
         "issuer": host,
