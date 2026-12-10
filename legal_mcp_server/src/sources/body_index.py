@@ -94,6 +94,9 @@ async def _fetch_pdf(client: OpenJudgmentsClient, doc_id: str, url: str) -> byte
 
     Downloads are not cached: the Bombay High Court alone is 88 GB of PDFs.
     A missing PDF (404) returns empty bytes so it is recorded and skipped.
+    A 200 that is not a PDF (sci.gov.in answers HTML to clients without its
+    session cookie) raises instead, so it is retried rather than recorded as
+    textless forever.
     """
     cached = client.pdf_cache_dir / (re.sub(r"[^A-Za-z0-9_.-]", "_", doc_id) + ".pdf")
     if cached.is_file() and cached.stat().st_size:
@@ -102,6 +105,8 @@ async def _fetch_pdf(client: OpenJudgmentsClient, doc_id: str, url: str) -> byte
     if response.status_code == 404:
         return b""
     response.raise_for_status()
+    if b"%PDF" not in response.content[:1024]:
+        raise SourceUnavailable(f"{url} did not return a PDF")
     return response.content
 
 

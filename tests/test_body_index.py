@@ -120,6 +120,24 @@ class TestBuild:
             1,
         )
 
+    async def test_html_instead_of_pdf_is_retried_not_recorded(
+        self,
+        corpus,  # noqa: F811
+    ):
+        corpus.build_fts_index()
+        html = SimpleNamespace(
+            status_code=200,
+            content=b"<!DOCTYPE html><html>landing page</html>",
+            raise_for_status=lambda: None,
+        )
+        with patch.object(corpus, "_get_with_retry", AsyncMock(return_value=html)):
+            result = await body_index.build(corpus, workers=1)
+        assert (result["indexed"], result["without_text"], result["failed"]) == (
+            0,
+            0,
+            3,
+        )
+
     async def test_cached_pdf_is_used_and_limit_respected(self, corpus):  # noqa: F811
         corpus.build_fts_index()
         doc_id = "hc:27_1:hcbgoa:2024:HCBM05000392_1_2024-04-25.pdf"
