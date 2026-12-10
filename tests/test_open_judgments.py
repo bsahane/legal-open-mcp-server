@@ -490,6 +490,40 @@ class TestToolWrappers:
         assert "truncated" in result["message"]
 
     @pytest.mark.asyncio
+    async def test_get_judgment_masks_aadhaar_unless_asked(self, corpus):
+        # Spacing as pypdf extracts it from real orders, plus a CNR and a
+        # 10-digit phone number that must be left alone.
+        text = (
+            "identified by his Aadhar Card bearing No.2345 6789 0123 and "
+            "her card bearing No.3456   7890   1234 (also 345678901234). "
+            "CNR HCBM010257642017, phone 9876543210."
+        )
+        judgment = open_judgments.Judgment(
+            doc_id="sc:2024:x",
+            title="T",
+            court="Supreme Court of India",
+            date="2024-01-01",
+            bench=None,
+            text=text,
+            url="https://example.invalid/x.pdf",
+        )
+        with patch.object(corpus, "get_judgment", return_value=judgment):
+            masked = await research_tools.get_judgment("sc:2024:x")
+            shown = await research_tools.get_judgment("sc:2024:x", show_aadhaar=True)
+            passages = await research_tools.search_within_judgment(
+                "sc:2024:x", "Aadhar"
+            )
+
+        assert "No.XXXX XXXX 0123" in masked["text"]
+        assert "No.XXXX XXXX 1234" in masked["text"]
+        assert "(also XXXX XXXX 1234)" in masked["text"]
+        assert "6789" not in masked["text"] and "7890" not in masked["text"]
+        assert "HCBM010257642017" in masked["text"]
+        assert "9876543210" in masked["text"]
+        assert shown["text"] == text
+        assert "6789" not in passages["passages"][0]["passage"]
+
+    @pytest.mark.asyncio
     async def test_get_judgment_rejects_blank_id(self, corpus):
         assert (await research_tools.get_judgment("   "))["status"] == "error"
 
