@@ -446,12 +446,19 @@ class TestResearchTools:
     async def test_bench_copies_of_one_order_are_shown_once(self, corpus):
         # Real pair: the dataset files this order under newas and kolhcdb,
         # CNRs HCBM01... and HCBM07.... The 2012 order is a different case.
-        title = "FCA/166/2017 of MR.PRAMOD BHASKARRAO TEHERE Vs MRS.MEGHA PRAMOD TEHERE."
+        title = (
+            "FCA/166/2017 of MR.PRAMOD BHASKARRAO TEHERE Vs MRS.MEGHA PRAMOD TEHERE."
+        )
         court = "Bombay High Court"
 
         def hit(doc_id: str, hit_title: str = title) -> open_judgments.SearchResult:
             return open_judgments.SearchResult(
-                doc_id=doc_id, title=hit_title, court=court, date=None, snippet="", url=""
+                doc_id=doc_id,
+                title=hit_title,
+                court=court,
+                date=None,
+                snippet="",
+                url="",
             )
 
         mumbai = "hc:27_1:newas:2017:HCBM010257642017_1_2017-07-13.pdf"
@@ -462,8 +469,13 @@ class TestResearchTools:
         )
         hits.broad = True
         judgment = open_judgments.Judgment(
-            doc_id=mumbai, title=title, court=court, date="2017-07-13",
-            bench="newas", text="", url="",
+            doc_id=mumbai,
+            title=title,
+            court=court,
+            date="2017-07-13",
+            bench="newas",
+            text="",
+            url="",
         )
         with (
             patch.object(corpus, "_fts_available", return_value=True),
