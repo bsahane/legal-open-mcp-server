@@ -12,6 +12,7 @@ and High Court judgments (CC-BY-4.0): no API key, no per-query cost.
 
 import asyncio
 import hashlib
+import re
 from typing import Annotated, Any, Dict, List, Optional
 
 from fastmcp import Context
@@ -43,6 +44,25 @@ CONFIDENCE_SCORES = {
     VERDICT_AMBIGUOUS: 0.5,
     VERDICT_UNCHECKED: 0.0,
 }
+
+# Aadhaar: 12 digits, first 2-9, printed 4-4-4 with any run of spaces or a
+# hyphen between groups (PDF extraction often widens the gaps). Court orders
+# identify parties by it, so the PDFs carry it in clear. Any 12-digit number
+# that fits is masked; hiding the odd account number is the safe side to err on.
+_AADHAAR = re.compile(r"\b[2-9]\d{3}[ -]*\d{4}[ -]*(\d{4})\b")
+
+
+def mask_aadhaar(text: str) -> str:
+    """Mask Aadhaar numbers the way UIDAI does, keeping only the last four digits.
+
+    Args:
+        text: Judgment text that may contain Aadhaar numbers.
+
+    Returns:
+        The text with each Aadhaar number shown as ``XXXX XXXX 1234``.
+    """
+    return _AADHAAR.sub(lambda m: f"XXXX XXXX {m[1]}", text)
+
 
 # Serialises the dual-source backend switch in `_verify_case_citation_dual`.
 # `case_law` holds process-global backend state, so concurrent fallbacks would
@@ -214,14 +234,20 @@ async def get_judgment(
     ],
     include_citations: Annotated[bool, Field(description="reserved")] = True,
     max_chars: Annotated[int, Field(description="truncate very long judgments")] = 0,
+    show_aadhaar: Annotated[
+        bool,
+        Field(
+            description="return Aadhaar numbers in full; masked to the last four digits by default. Set only when the user explicitly asks for the full number"
+        ),
+    ] = False,
 ) -> Dict[str, Any]:
     """Retrieve the full text of a judgment from the official PDF.
 
     TOOL_NAME=get_judgment
     DISPLAY_NAME=Full Judgment Retrieval
     USECASE=Read a complete judgment before relying on it
-    INSTRUCTIONS=1. Obtain a doc_id from search_case_law, 2. Call this tool, 3. Read the holding rather than the headnote, 4. Quote only what the text actually says
-    OUTPUT_DESCRIPTION=Dictionary with status, doc_id, title, court, date, bench, full text, citation, neutral_citation, disposal, cnr, url and attribution
+    INSTRUCTIONS=1. Obtain a doc_id from search_case_law, 2. Call this tool, 3. Read the holding rather than the headnote, 4. Quote only what the text actually says, 5. Aadhaar numbers come back masked (XXXX XXXX 1234); pass show_aadhaar=True only if the user explicitly asks for the full number
+    OUTPUT_DESCRIPTION=Dictionary with status, doc_id, title, court, date, bench, full text (Aadhaar numbers masked unless show_aadhaar), citation, neutral_citation, disposal, cnr, url and attribution
     EXAMPLES=get_judgment("sc:2024:2024_10_108_125"), get_judgment("sc:2024:2024_10_108_125", max_chars=20000)
     PREREQUISITES=The judgment PDF is downloaded once from public S3 and cached locally. Free on the default open-data backend.
     RELATED_TOOLS=search_within_judgment to jump to one passage; find_related_proceedings for connected matters
@@ -232,6 +258,7 @@ async def get_judgment(
         doc_id: Judgment identifier returned by search_case_law.
         include_citations: Reserved; the open corpus has no citation graph.
         max_chars: Optional truncation limit; 0 returns the whole judgment.
+        show_aadhaar: Return Aadhaar numbers unmasked.
 
     Returns:
         Dict with the judgment text and metadata.
@@ -241,6 +268,10 @@ async def get_judgment(
             raise ValueError("doc_id must be a non-empty identifier")
 
         result = await case_law.get_judgment(str(doc_id).strip())
+
+        # Before truncation, so a cut can't leave a number half-masked.
+        if not show_aadhaar and result.get("text"):
+            result["text"] = mask_aadhaar(result["text"])
 
         truncated = False
         if max_chars and len(result.get("text", "")) > max_chars:
@@ -313,6 +344,11 @@ async def search_within_judgment(
         payload = await case_law.search_within_judgment(
             str(doc_id).strip(), query.strip()
         )
+        # Same text as get_judgment, so it must not leak what that masks.
+        for p in payload.get("passages", []):
+            p["passage"] = mask_aadhaar(p["passage"])
+        if "fragments" in payload:
+            payload["fragments"] = [mask_aadhaar(f) for f in payload["fragments"]]
 
         return {
             "status": "success",
