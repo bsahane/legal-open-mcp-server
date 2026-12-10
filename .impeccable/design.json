@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T04:46:55+00:00",
+  "title": "Design System: The Legal MCP Act, 2026",
+  "extensions": {
+    "colorMeta": {
+      "cloth-green": {
+        "role": "primary",
+        "displayName": "Bottle-Green Cloth",
+        "canonical": "#0f4d36",
+        "oklch": "oklch(37.5% 0.073 163.3)",
+        "tonalRamp": [
+          "#001205",
+          "#002e1a",
+          "#0d4c35",
+          "#316b52",
+          "#528b71",
+          "#73ad92",
+          "#98d4b7",
+          "#c2ffe1"
+        ]
+      },
+      "cloth-green-deep": {
+        "role": "primary",
+        "displayName": "Deep Green Cloth",
+        "canonical": "#0a3828",
+        "oklch": "oklch(30.5% 0.057 165.2)",
+        "tonalRamp": [
+          "#001106",
+          "#002c1d",
+          "#1e4938",
+          "#3d6856",
+          "#5c8875",
+          "#7daa96",
+          "#a2d0bb",
+          "#ccfbe5"
+        ]
+      },
+      "cloth-blue": {
+        "role": "secondary",
+        "displayName": "Ink-Blue Cloth",
+        "canonical": "#1c2e6b",
+        "oklch": "oklch(32.5% 0.109 267.6)",
+        "tonalRamp": [
+          "#020038",
+          "#0e1c58",
+          "#273a79",
+          "#435a9b",
+          "#617abe",
+          "#819ce3",
+          "#a5c2ff",
+          "#dceeff"
+        ]
+      },
+      "cloth-maroon": {
+        "role": "secondary",
+        "displayName": "Maroon Cloth",
+        "canonical": "#6b1d28",
+        "oklch": "oklch(36.0% 0.110 16.6)",
+        "tonalRamp": [
+          "#210002",
+          "#4c0010",
+          "#6e202a",
+          "#914047",
+          "#b56066",
+          "#da8186",
+          "#ffa7ab",
+          "#ffe4e4"
+        ]
+      },
+      "cloth-mustard": {
+        "role": "tertiary",
+        "displayName": "Mustard Cloth",
+        "canonical": "#d6a019",
+        "oklch": "oklch(73.7% 0.146 83.2)",
+        "tonalRamp": [
+          "#210000",
+          "#441300",
+          "#633200",
+          "#845200",
+          "#a67300",
+          "#ca9400",
+          "#f2ba41",
+          "#ffebb3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Bible Paper",
+        "canonical": "#e4e5e1",
+        "oklch": "oklch(92.0% 0.005 117.9)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242421",
+          "#3f403d",
+          "#5d5e5b",
+          "#7d7e7a",
+          "#9e9f9b",
+          "#c4c5c1",
+          "#eeefeb"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#f5f5f0",
+        "oklch": "oklch(96.9% 0.007 106.5)",
+        "tonalRamp": [
+          "#0b0b08",
+          "#242421",
+          "#40403c",
+          "#5e5e5a",
+          "#7d7d79",
+          "#9f9f9a",
+          "#c4c4c0",
+          "#efefea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Statute Ink",
+        "canonical": "#17171b",
+        "oklch": "oklch(20.6% 0.008 285.7)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#232428",
+          "#3f3f44",
+          "#5d5d62",
+          "#7d7d82",
+          "#9e9ea3",
+          "#c3c3c9",
+          "#eeeef4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#45454d",
+        "oklch": "oklch(39.3% 0.013 285.8)",
+        "tonalRamp": [
+          "#0b0a11",
+          "#23232a",
+          "#3f3f47",
+          "#5d5d65",
+          "#7c7c85",
+          "#9d9da7",
+          "#c3c3cd",
+          "#ededf7"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#b7b7ad",
+        "oklch": "oklch(77.7% 0.014 106.7)",
+        "tonalRamp": [
+          "#0c0c05",
+          "#25251d",
+          "#404038",
+          "#5e5e55",
+          "#7e7e75",
+          "#9f9f95",
+          "#c5c5bb",
+          "#efefe5"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Quiet Rule",
+        "canonical": "#d0d0c7",
+        "oklch": "oklch(85.5% 0.012 106.7)",
+        "tonalRamp": [
+          "#0c0c06",
+          "#25241e",
+          "#404039",
+          "#5e5e56",
+          "#7e7e76",
+          "#9f9f96",
+          "#c5c5bc",
+          "#efefe6"
+        ]
+      },
+      "highlighter": {
+        "role": "state",
+        "displayName": "Highlighter (VERIFIED)",
+        "canonical": "#f0e93a",
+        "oklch": "oklch(91.1% 0.181 107.1)",
+        "tonalRamp": [
+          "#170700",
+          "#322200",
+          "#4e4100",
+          "#6c6000",
+          "#8b8100",
+          "#aca400",
+          "#d2cb00",
+          "#fdf64c"
+        ]
+      },
+      "red-ink": {
+        "role": "state",
+        "displayName": "Red Ink (NOT_FOUND)",
+        "canonical": "#c41e27",
+        "oklch": "oklch(52.8% 0.198 25.4)",
+        "tonalRamp": [
+          "#210000",
+          "#4e0001",
+          "#800008",
+          "#b30017",
+          "#da393a",
+          "#ff605b",
+          "#ffa69d",
+          "#ffe5e1"
+        ]
+      },
+      "on-cloth": {
+        "role": "on-color",
+        "displayName": "Text on Cloth",
+        "canonical": "#f1f0e8",
+        "oklch": "oklch(95.4% 0.011 100.8)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#25241e",
+          "#41403a",
+          "#5f5e57",
+          "#7e7d76",
+          "#a09f97",
+          "#c5c4bd",
+          "#f0efe7"
+        ]
+      },
+      "on-green-2": {
+        "role": "on-color",
+        "displayName": "Green Cloth Secondary",
+        "canonical": "#bcd4c7",
+        "oklch": "oklch(84.8% 0.031 162.1)",
+        "tonalRamp": [
+          "#000f07",
+          "#15291f",
+          "#31453b",
+          "#4e6358",
+          "#6d8378",
+          "#8ea598",
+          "#b3cbbe",
+          "#ddf6e8"
+        ]
+      },
+      "on-blue-2": {
+        "role": "on-color",
+        "displayName": "Blue Cloth Secondary",
+        "canonical": "#c9d1ef",
+        "oklch": "oklch(86.4% 0.042 273.7)",
+        "tonalRamp": [
+          "#06091d",
+          "#1d2239",
+          "#383e56",
+          "#565c76",
+          "#757c97",
+          "#969dba",
+          "#bbc3e0",
+          "#e5edff"
+        ]
+      },
+      "on-maroon-2": {
+        "role": "on-color",
+        "displayName": "Maroon Cloth Secondary",
+        "canonical": "#ecccd0",
+        "oklch": "oklch(87.3% 0.036 9.3)",
+        "tonalRamp": [
+          "#170508",
+          "#331c20",
+          "#51383b",
+          "#705559",
+          "#917578",
+          "#b49699",
+          "#dabbbf",
+          "#ffe5e9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cover Display",
+        "purpose": "Cover and back-cover title only; Archivo at 62% width, uppercase."
+      },
+      "headline": {
+        "displayName": "Chapter Title",
+        "purpose": "Chapter titles on cloth bands."
+      },
+      "title": {
+        "displayName": "Part / Schedule Title",
+        "purpose": "Part heads, Schedule captions, Illustration and Form titles (72-78% width)."
+      },
+      "section-number": {
+        "displayName": "Section Number",
+        "purpose": "Bold number opening each section."
+      },
+      "body": {
+        "displayName": "Statute Text",
+        "purpose": "Section text, max 68ch."
+      },
+      "extract": {
+        "displayName": "Judgment Extract",
+        "purpose": "Double-spaced extract under the citation sweep."
+      },
+      "diglot": {
+        "displayName": "Diglot Line",
+        "purpose": "Hindi line on covers and chapter bands."
+      },
+      "marginal-note": {
+        "displayName": "Marginal Note",
+        "purpose": "Side headings in the margin column only."
+      },
+      "label": {
+        "displayName": "Tracked Label",
+        "purpose": "Table heads, Part numbers, NOTE/EXPLANATION run-ins, cover top band."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Config, tool names and state tokens only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "extract-slip",
+        "value": "0 1px 2px rgb(0 0 0 / 0.07), 0 12px 32px rgb(23 23 27 / 0.09)",
+        "purpose": "Judgment extract on paper."
+      },
+      {
+        "name": "slip-on-cloth",
+        "value": "0 2px 4px rgb(0 0 0 / 0.18), 0 22px 48px rgb(0 0 0 / 0.28)",
+        "purpose": "Configurator form and skills sheet on a cloth field."
+      },
+      {
+        "name": "dropdown",
+        "value": "0 2px 4px rgb(0 0 0 / 0.06), 0 16px 40px rgb(0 0 0 / 0.16)",
+        "purpose": "Contents list."
+      },
+      {
+        "name": "cover-button",
+        "value": "0 1px 2px rgb(0 0 0 / 0.25), 0 6px 18px rgb(0 0 0 / 0.18)",
+        "purpose": "Primary action on cloth."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing; all state and reveal transitions."
+      },
+      {
+        "name": "ruler-step",
+        "value": "520ms top; 560ms dwell; 420ms after VERIFIED, 900ms after NOT_FOUND",
+        "purpose": "Citation sweep: ruler descends to each citation, then marks it."
+      },
+      {
+        "name": "highlight-fill",
+        "value": "background-size 520ms",
+        "purpose": "Highlighter stroke across a verified citation."
+      },
+      {
+        "name": "red-strike",
+        "value": "transform scaleX 380ms",
+        "purpose": "Red-ink strike across the NOT_FOUND citation."
+      },
+      {
+        "name": "chapter-rise",
+        "value": "clip-path + translateY 800ms",
+        "purpose": "Chapter title rises out of its band at 35% visibility."
+      },
+      {
+        "name": "cover-press",
+        "value": "900ms, staggered 0/90/220/300ms",
+        "purpose": "Cover title pressed into the cloth on load."
+      },
+      {
+        "name": "running-head-tone",
+        "value": "300ms background/color",
+        "purpose": "Running head takes the cloth of the current chapter."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms durations; final states at once",
+        "purpose": "prefers-reduced-motion and no-JS show finished marks."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-margin",
+        "value": "1080px"
+      },
+      {
+        "name": "single-column",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ],
+    "exemptions": [
+      {
+        "rule": "low-contrast",
+        "files": [
+          "site/index.html"
+        ],
+        "source": ".impeccable/config.json",
+        "reason": "Detector measures on-cloth text against page paper. Real pairs verified 2026-12-10: #bcd4c7/green 6.3, #ebc24e/green 5.8, #d6a019/green 4.2 (large only), #c9d1ef/blue 8.4, #ecccd0/maroon 7.7, #f1f0e8 on cloth 8.6-11.1, ink-2/paper 7.5, red/sheet 5.4."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cover Button",
+      "kind": "button",
+      "refersTo": "button-cover",
+      "description": "The one primary action, set on cloth: Configure your harness.",
+      "html": "<div class=\"ds-cloth\"><a class=\"ds-btn-cover\" href=\"#\">Configure your harness</a></div>",
+      "css": ".ds-cloth{background:#0f4d36;padding:24px} .ds-btn-cover{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:2px;background:#f1f0e8;color:#0a3828;font:700 0.9375rem/1 Archivo,system-ui,sans-serif;letter-spacing:0.01em;text-decoration:none;box-shadow:0 1px 2px rgb(0 0 0 / 0.25),0 6px 18px rgb(0 0 0 / 0.18);transition:background-color 180ms cubic-bezier(0.16,1,0.3,1),color 180ms,transform 180ms cubic-bezier(0.16,1,0.3,1)} .ds-btn-cover::after{content:'';width:20px;height:1.5px;background:currentColor;transform:scaleX(0.7);transform-origin:left center;transition:transform 200ms cubic-bezier(0.16,1,0.3,1)} .ds-btn-cover:hover{background:#d6a019;color:#17171b;transform:translateY(-1px)} .ds-btn-cover:hover::after{transform:scaleX(1.1)} .ds-btn-cover:active{transform:translateY(0)} .ds-btn-cover:focus-visible{outline:2px solid #f1f0e8;outline-offset:3px}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on cloth.",
+      "html": "<div class=\"ds-cloth\"><a class=\"ds-btn-line\" href=\"#\">Read the Act</a></div>",
+      "css": ".ds-cloth{background:#0f4d36;padding:24px;color:#f1f0e8} .ds-btn-line{display:inline-flex;padding:15px 22px;border-radius:2px;border:1px solid color-mix(in srgb,currentColor 55%,transparent);color:inherit;font:700 0.9375rem/1 Archivo,system-ui,sans-serif;text-decoration:none;transition:border-color 180ms,background-color 180ms} .ds-btn-line:hover{border-color:currentColor;background:rgb(255 255 255 / 0.06)} .ds-btn-line:focus-visible{outline:2px solid #f1f0e8;outline-offset:3px}"
+    },
+    {
+      "name": "Mini Button",
+      "kind": "button",
+      "refersTo": "button-mini",
+      "description": "Copy / Download / Copy prompt actions on paper.",
+      "html": "<button class=\"ds-mini\">Copy</button> <button class=\"ds-mini ds-done\">Copied</button>",
+      "css": ".ds-mini{font:600 0.75rem/1 Archivo,system-ui,sans-serif;letter-spacing:0.02em;padding:7px 10px;border:1px solid #17171b;border-radius:2px;background:transparent;color:#17171b;cursor:pointer;transition:background-color 150ms,color 150ms} .ds-mini:hover{background:#17171b;color:#f5f5f0} .ds-mini:focus-visible{outline:2px solid #17171b;outline-offset:3px} .ds-done{background:#0f4d36;border-color:#0f4d36;color:#f1f0e8}"
+    },
+    {
+      "name": "Ledger Field",
+      "kind": "input",
+      "refersTo": "field-underline",
+      "description": "Configurator field: a single ink underline that is highlighted on focus.",
+      "html": "<label class=\"ds-ln\">Server URL<input class=\"ds-field\" value=\"http://localhost:5001/mcp\"></label>",
+      "css": ".ds-ln{display:block;font:650 0.8125rem/1.3 Archivo,system-ui,sans-serif;color:#17171b;background:#f5f5f0;padding:20px} .ds-field{display:block;width:100%;margin-top:8px;font:500 0.9375rem/1.3 'JetBrains Mono',monospace;color:#17171b;background:transparent;border:0;border-bottom:1.5px solid #17171b;border-radius:0;padding:8px 2px 7px;transition:background-color 150ms} .ds-field:hover{background-color:rgb(23 23 27 / 0.04)} .ds-field:focus-visible{outline:none;background-color:rgb(240 233 58 / 0.35);border-bottom-width:2.5px} .ds-field:invalid{border-bottom-color:#c41e27}"
+    },
+    {
+      "name": "Part Tabs",
+      "kind": "nav",
+      "refersTo": "part-tab",
+      "description": "First Schedule Part filter; active Part fills mustard.",
+      "html": "<div class=\"ds-parts\"><button class=\"ds-tab\" aria-pressed=\"true\"><b>All</b></button><button class=\"ds-tab\"><b>I</b> Case law</button><button class=\"ds-tab\"><b>II</b> Statutes</button></div>",
+      "css": ".ds-parts{display:flex;flex-wrap:wrap;border-bottom:2px solid #17171b;background:#e4e5e1;padding-top:8px} .ds-tab{padding:9px 12px 8px;border:1px solid #b7b7ad;border-bottom:0;margin-right:-1px;background:#f5f5f0;color:#17171b;font:500 0.8125rem/1.2 Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color 150ms,transform 200ms cubic-bezier(0.16,1,0.3,1)} .ds-tab b{font-weight:800;margin-right:4px} .ds-tab:hover{background:#fff;transform:translateY(-2px)} .ds-tab:focus-visible{outline:2px solid #17171b;outline-offset:3px} .ds-tab[aria-pressed='true']{background:#d6a019;border-color:#17171b;font-weight:700}"
+    },
+    {
+      "name": "Reader's Marks",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "Citation states as marks on paper, never pills.",
+      "html": "<p class=\"ds-marks\"><mark class=\"ds-st ds-ok\">VERIFIED</mark> <s class=\"ds-st ds-bad\">NOT_FOUND</s> <span class=\"ds-st ds-q\">UNCHECKED</span></p>",
+      "css": ".ds-marks{background:#e4e5e1;padding:20px;font:400 1.0625rem/1.65 'Source Serif 4',Georgia,serif;color:#17171b} .ds-st{font:600 0.8125em/1 'JetBrains Mono',monospace;color:#17171b;background:none;padding:0 2px} .ds-ok{background:linear-gradient(transparent 22%,#f0e93a 22%,#f0e93a 88%,transparent 88%)} .ds-bad{color:#c41e27;text-decoration:line-through 2px #c41e27} .ds-q{padding:4px 8px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M8 7C30 1 78 2 94 9c7 4 4 13-9 16-22 5-63 4-78-3C-2 17 2 8 20 4' fill='none' stroke='%2358595f' stroke-width='1.3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\") center/100% 100% no-repeat}"
+    },
+    {
+      "name": "Chapter Band",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Full-bleed cloth band opening a chapter, with the diglot line opposite.",
+      "html": "<header class=\"ds-band\"><h2><span class=\"ds-no\">Chapter II</span>Citations and the record</h2><p class=\"ds-hi\" lang=\"hi\">उद्धरण और अभिलेख</p></header>",
+      "css": ".ds-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding:48px 32px 28px;background:#1c2e6b;color:#f1f0e8} .ds-band h2{margin:0;font:900 clamp(2.4rem,6vw,4.75rem)/0.9 Archivo,'Arial Narrow',sans-serif;font-stretch:62%;text-transform:uppercase} .ds-no{display:block;margin-bottom:0.22em;font-size:clamp(1.125rem,2.5vw,2rem);line-height:1;font-stretch:70%;letter-spacing:0.02em;color:#c9d1ef} .ds-hi{margin:0;font:400 clamp(1.1rem,2vw,1.5rem)/1.2 'Tiro Devanagari Hindi',serif;color:#c9d1ef}"
+    },
+    {
+      "name": "Statute Section",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Interior section: marginal note, bold section number, body text, ruled above.",
+      "html": "<section class=\"ds-sec\"><p class=\"ds-mn\">Short title, extent and commencement</p><div><p><b class=\"ds-sno\">1.</b> This Act may be called the Legal MCP Act, 2026.</p></div></section>",
+      "css": ".ds-sec{display:grid;grid-template-columns:180px minmax(0,68ch);column-gap:48px;padding:30px 0 34px;border-top:1px solid #b7b7ad;background:#e4e5e1;font:400 1.0625rem/1.65 'Source Serif 4',Georgia,serif;color:#17171b} .ds-mn{margin:0;padding-top:6px;text-align:right;font:650 0.8125rem/1.35 Archivo,system-ui,sans-serif;font-stretch:88%;color:#45454d} .ds-sno{font:800 1.375rem/1 Archivo,'Arial Narrow',sans-serif;font-stretch:75%;margin-right:10px} .ds-sec p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pocket Bare Act",
+    "overview": "The whole surface is a diglot, annotated pocket edition of an Indian statute. Each chapter opens on a drenched cloth cover (green, blue, maroon or mustard) with extra-condensed black caps and a Devanagari line set opposite; between covers sit thin cool-grey bible-paper interiors carrying numbered sections, sub-clauses in parentheses, and a wide marginal-note column that holds only side headings. Enumerations go to Schedules as ruled tables, examples are Illustrations lettered (a), (b), (c), limits are Provisos and Explanations. The page reads as a familiar object to an advocate before it reads as software.\n\nState is never a badge or a pill. It is a reader's mark on the paper: a fluorescent highlighter stroke for VERIFIED, a single red-pen strike for NOT_FOUND, a pencil query ring for AMBIGUOUS and UNCHECKED. Depth is paper laid on paper: flat cloth and flat interior, with only loose slips (the judgment extract, the configurator form, the skills sheet, the contents list) lifted by soft ambient shadow.\n\nMotion is the act of reading: a ruler descends the judgment extract and marks each citation in turn; chapter titles rise out of their cloth band as they arrive; the running head names the current chapter and takes on its cloth. Everything lands finished without JS or under reduced motion.",
+    "keyCharacteristics": [
+      "Cloth covers per chapter alternating with grey paper interiors; some chapters keep the cloth as a full field behind their sections.",
+      "Extra-condensed (62% width) heavy caps for covers and chapter titles; a sturdy text serif for everything statutory.",
+      "Section-number / marginal-note / body grid on interiors.",
+      "Reader's marks as the only state language; one red ink.",
+      "Near-square corners (2px or 0) everywhere."
+    ],
+    "rules": [
+      {
+        "name": "The Reader's Marks Rule",
+        "body": "Highlighter (highlighter) means VERIFIED; red ink (red-ink) means NOT_FOUND; a pencil ring (graphite #58595f stroke) means AMBIGUOUS or UNCHECKED. These inks carry state and nothing else, except text selection and table-row hover, which borrow the highlighter at partial strength because that is what a reader does with one.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Red Ink Rule",
+        "body": "There is exactly one red. It strikes, it marks invalid fields, it labels the \"Not found\" margin mark. It is never decoration, never a brand accent, never a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Own-Secondary Rule",
+        "body": "Secondary text on a cloth uses that cloth's tinted secondary (on-green-2, on-blue-2, on-maroon-2, bronze on mustard). Mixing them across cloths is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Stays in the Code Rule",
+        "body": "JetBrains Mono appears only where the content is literally code, a tool name, or a state token such as VERIFIED. Never for headings or UI chrome.",
+        "section": "typography"
+      },
+      {
+        "name": "The Diglot Rule",
+        "body": "Every cover and chapter title carries its Hindi line in Tiro Devanagari, set opposite or beneath in the cloth's secondary tint, never translated by machine-styled caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loose Slip Rule",
+        "body": "Only things a reader could pick up off the page cast a shadow. Sections, tables, cards of text and chapter bands are flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every chapter with a full-bleed cloth band: condensed 62%-width caps, \"CHAPTER n\" above, the Hindi line opposite.",
+      "**Do** keep interiors on the marginal-note / section-number / text grid, with hairline rules between sections.",
+      "**Do** express every state as a reader's mark: highlighter, red strike, pencil ring.",
+      "**Do** give each cloth its own tinted secondary text colour.",
+      "**Do** ship a finished, readable state without JS and under prefers-reduced-motion."
+    ],
+    "donts": [
+      "**Don't** introduce a second red, or use red or highlighter for anything but state.",
+      "**Don't** use rounded pills, badges or coloured chips for citation status.",
+      "**Don't** put a shadow on anything that is not a loose slip; no hard offset shadows.",
+      "**Don't** set headings or UI in JetBrains Mono.",
+      "**Don't** drift to the legal-tech default (a navy brand shell with gavel and scales imagery) or to a dark dev-tool page; ink-blue is one cloth among four, never the whole identity."
+    ]
+  }
+}

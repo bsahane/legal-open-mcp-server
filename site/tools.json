@@ -1,0 +1,296 @@
+[
+ {
+  "name": "search_case_law",
+  "display": "Indian Case Law Search",
+  "usecase": "Find Indian judgments on a legal proposition, from the Supreme Court or any High Court, at no cost",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "get_judgment",
+  "display": "Full Judgment Retrieval",
+  "usecase": "Read a complete judgment before relying on it",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "search_within_judgment",
+  "display": "Judgment Passage Finder",
+  "usecase": "Locate what a specific judgment says about a specific point without reading the whole thing",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "find_related_proceedings",
+  "display": "Related Proceedings Finder",
+  "usecase": "Surface appeals, reviews and connected matters involving the same parties",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "verify_citation",
+  "display": "Citation Verification",
+  "usecase": "Confirm that a case citation or statutory reference is real before it goes into a memo, opinion, notice or pleading",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "verify_all_citations",
+  "display": "Document Citation Sweep",
+  "usecase": "Sweep a memo, opinion, notice or pleading for fabricated or mistaken authority before it is presented or sent",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "build_research_memo",
+  "display": "Research Memo Builder",
+  "usecase": "Gather and verify the authorities needed to answer a legal question, ready to be written up as a memo",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "sync_case_law",
+  "display": "Case Law Corpus Sync",
+  "usecase": "Set up or widen the local free case-law corpus for the courts and years the user actually needs",
+  "group": "Research & citations",
+  "writes": true
+ },
+ {
+  "name": "case_law_status",
+  "display": "Case Law Source Status",
+  "usecase": "Check before researching whether case law is available and which courts and years are actually searchable",
+  "group": "Research & citations",
+  "writes": false
+ },
+ {
+  "name": "get_section",
+  "display": "Bare Act Section Lookup",
+  "usecase": "Read the actual provision before advising on it, instead of relying on a remembered paraphrase",
+  "group": "Statutes & criminal codes",
+  "writes": false
+ },
+ {
+  "name": "search_statute",
+  "display": "Statutory Provision Search",
+  "usecase": "Find which section governs a situation when you know the subject but not the section number",
+  "group": "Statutes & criminal codes",
+  "writes": false
+ },
+ {
+  "name": "map_criminal_code_section",
+  "display": "Old-New Criminal Code Concordance",
+  "usecase": "Find the corresponding provision after the 1 July 2024 replacement of the IPC, CrPC and Evidence Act, and determine which code actually governs an offence",
+  "group": "Statutes & criminal codes",
+  "writes": false
+ },
+ {
+  "name": "which_criminal_code_applies",
+  "display": "Governing Criminal Code",
+  "usecase": "Settle whether the IPC/CrPC/Evidence Act or the BNS/BNSS/BSA applies before drafting a charge, complaint, bail application or opinion",
+  "group": "Statutes & criminal codes",
+  "writes": false
+ },
+ {
+  "name": "list_bundled_acts",
+  "display": "Statute Corpus Coverage",
+  "usecase": "Check whether an Act can be consulted offline before asserting what it says, and see which Acts are only partially bundled",
+  "group": "Statutes & criminal codes",
+  "writes": false
+ },
+ {
+  "name": "compute_limitation",
+  "display": "Limitation Period Calculator",
+  "usecase": "Establish whether a claim is still in time, and by how long, before advising on its merits",
+  "group": "Limitation & deadlines",
+  "writes": false
+ },
+ {
+  "name": "find_limitation_rule",
+  "display": "Limitation Rule Finder",
+  "usecase": "Identify which limitation article applies when you know the nature of the claim but not the article",
+  "group": "Limitation & deadlines",
+  "writes": false
+ },
+ {
+  "name": "list_limitation_rules",
+  "display": "Limitation Rule Catalogue",
+  "usecase": "See the full set of limitation periods available before deciding whether a claim's period is modelled here at all",
+  "group": "Limitation & deadlines",
+  "writes": false
+ },
+ {
+  "name": "compute_cheque_bounce_timeline",
+  "display": "Cheque Dishonour Deadline Timeline",
+  "usecase": "Work out the notice and complaint deadlines in a dishonoured-cheque matter, where the first deadline is non-extendable and routinely missed",
+  "group": "Limitation & deadlines",
+  "writes": false
+ },
+ {
+  "name": "compute_deadline",
+  "display": "Deadline Calculator",
+  "usecase": "Work out any procedural date - a notice period, a reply deadline, a next hearing - with court holidays taken into account",
+  "group": "Limitation & deadlines",
+  "writes": false
+ },
+ {
+  "name": "get_court_holidays",
+  "display": "Court Holiday Calendar",
+  "usecase": "Check which days a court is closed, and whether a calendar is installed at all before trusting a working-day computation",
+  "group": "Limitation & deadlines",
+  "writes": false
+ },
+ {
+  "name": "create_matter",
+  "display": "Create Matter",
+  "usecase": "Open a tracked record for a legal matter so hearings, documents, deadlines and events can be attached to it",
+  "group": "Matters & hearings",
+  "writes": true
+ },
+ {
+  "name": "update_matter",
+  "display": "Update Matter",
+  "usecase": "Record a change to a matter - it has been filed, a case number issued, the status has moved on, the limitation date is now known",
+  "group": "Matters & hearings",
+  "writes": true
+ },
+ {
+  "name": "list_matters",
+  "display": "List Matters",
+  "usecase": "See what is on the file, and spot matters whose limitation date is approaching",
+  "group": "Matters & hearings",
+  "writes": false
+ },
+ {
+  "name": "get_matter",
+  "display": "Get Matter Detail",
+  "usecase": "Load everything known about a matter before advising on it or drafting in it",
+  "group": "Matters & hearings",
+  "writes": false
+ },
+ {
+  "name": "add_hearing",
+  "display": "Record Hearing",
+  "usecase": "Log a court date, what it was for, what happened, and when the matter next comes up",
+  "group": "Matters & hearings",
+  "writes": true
+ },
+ {
+  "name": "list_upcoming_hearings",
+  "display": "Hearing Diary",
+  "usecase": "See what is coming up across every matter, so nothing is walked into unprepared",
+  "group": "Matters & hearings",
+  "writes": false
+ },
+ {
+  "name": "log_matter_event",
+  "display": "Log Matter Event",
+  "usecase": "Build the chronology that a brief, a plaint or an opinion will eventually be written from",
+  "group": "Matters & hearings",
+  "writes": true
+ },
+ {
+  "name": "get_matter_timeline",
+  "display": "Matter Chronology",
+  "usecase": "Produce the dated chronology that every brief, plaint and opinion needs, in one call",
+  "group": "Matters & hearings",
+  "writes": false
+ },
+ {
+  "name": "ingest_document",
+  "display": "Ingest Document",
+  "usecase": "Add a contract, notice, judgment, pleading or case bundle to the searchable index so it can be questioned later",
+  "group": "Your documents",
+  "writes": true
+ },
+ {
+  "name": "search_my_documents",
+  "display": "Search My Documents",
+  "usecase": "Find the passage in your own contracts, notices, judgments or case bundles that answers a question",
+  "group": "Your documents",
+  "writes": false
+ },
+ {
+  "name": "list_my_documents",
+  "display": "List My Documents",
+  "usecase": "See what has been ingested before searching, so an empty search result can be told apart from an empty index",
+  "group": "Your documents",
+  "writes": false
+ },
+ {
+  "name": "get_document",
+  "display": "Get Document",
+  "usecase": "Read a whole ingested document rather than isolated passages",
+  "group": "Your documents",
+  "writes": false
+ },
+ {
+  "name": "extract_clauses",
+  "display": "Extract Contract Clauses",
+  "usecase": "See at a glance what a contract does and does not provide for, before reading it line by line",
+  "group": "Your documents",
+  "writes": false
+ },
+ {
+  "name": "review_contract",
+  "display": "Contract Risk Review",
+  "usecase": "Get a structured first-pass risk review of a contract, grounded in Indian statutory law rather than generic commercial advice",
+  "group": "Your documents",
+  "writes": false
+ },
+ {
+  "name": "list_templates",
+  "display": "List Drafting Templates",
+  "usecase": "See what documents can be drafted and exactly which facts each one requires, before gathering instructions from the user",
+  "group": "Drafting",
+  "writes": false
+ },
+ {
+  "name": "draft_document",
+  "display": "Draft Legal Document",
+  "usecase": "Produce a notice, complaint, application or affidavit in correct Indian form from facts the user has supplied",
+  "group": "Drafting",
+  "writes": false
+ },
+ {
+  "name": "review_draft",
+  "display": "Review Draft Document",
+  "usecase": "Catch unfilled placeholders, missing verification, absent limitation pleadings and unmet procedural pre-conditions before a document is signed or filed",
+  "group": "Drafting",
+  "writes": false
+ },
+ {
+  "name": "get_document_languages",
+  "display": "Get Document Languages",
+  "usecase": "Check which languages a document template supports before drafting, so the user is not asked for a language the template cannot honour",
+  "group": "Drafting",
+  "writes": false
+ },
+ {
+  "name": "translate_document",
+  "display": "Translate Draft Document",
+  "usecase": "Produce a translated version of a draft when the user asks for one, or when the facts are available in English but the document must be filed in a regional language",
+  "group": "Drafting",
+  "writes": false
+ },
+ {
+  "name": "get_case_status",
+  "display": "Case Status Lookup",
+  "usecase": "Find the current stage and next hearing date of a case on the eCourts system",
+  "group": "Courts & jurisdiction",
+  "writes": false
+ },
+ {
+  "name": "court_directory",
+  "display": "Court Directory",
+  "usecase": "Identify the right forum, its seat and its website before filing or advising on where a matter goes",
+  "group": "Courts & jurisdiction",
+  "writes": false
+ },
+ {
+  "name": "determine_jurisdiction",
+  "display": "Jurisdiction Analysis",
+  "usecase": "Decide where a matter should be filed, covering subject-matter, pecuniary and territorial jurisdiction",
+  "group": "Courts & jurisdiction",
+  "writes": false
+ }
+]

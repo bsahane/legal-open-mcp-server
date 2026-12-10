@@ -8,6 +8,9 @@ law** — case-law research with verified citations, limitation and deadline
 arithmetic, document drafting, matter tracking, and search over your own
 contracts and case files.
 
+**Website and config generator:** <https://bsahane.github.io/legal-open-mcp-server/>
+(source in [`site/`](site/); harness pack for AIS-OS in [`harness/ais-os/`](harness/ais-os/)).
+
 Built on Red Hat's
 [template-mcp-server](https://github.com/redhat-data-and-ai/template-mcp-server)
 (FastMCP + FastAPI, OAuth, PostgreSQL, Containerfile, OpenShift, CI).
@@ -44,7 +47,7 @@ what it does not, and never closes the gap on its own.**
 
 ## What it does
 
-**40 tools in seven groups.**
+**42 tools in seven groups.**
 
 ### Research and citations
 `search_case_law` · `get_judgment` · `search_within_judgment` ·
