@@ -38,6 +38,7 @@ from legal_mcp_server.src.sources.open_judgments import (
     OpenJudgmentsClient,
     SourceUnavailable,
     court_label,
+    drop_bench_copies,
     resolve_court,
 )
 from legal_mcp_server.utils.pylogger import get_python_logger
@@ -363,6 +364,7 @@ async def search(
             rows = con.execute(sql, params).fetchall()
         finally:
             con.close()
-        return [client._row_to_result(json.loads(r[0])).to_dict() for r in rows]
+        hits = [client._row_to_result(json.loads(r[0])) for r in rows]
+        return [h.to_dict() for h in drop_bench_copies(hits)]
 
     return await asyncio.to_thread(_run)

@@ -443,6 +443,53 @@ class TestResearchTools:
         assert "NOT a citator" in result["message"]
 
     @pytest.mark.asyncio
+    async def test_bench_copies_of_one_order_are_shown_once(self, corpus):
+        # Real pair: the dataset files this order under newas and kolhcdb,
+        # CNRs HCBM01... and HCBM07.... The 2012 order is a different case.
+        title = (
+            "FCA/166/2017 of MR.PRAMOD BHASKARRAO TEHERE Vs MRS.MEGHA PRAMOD TEHERE."
+        )
+        court = "Bombay High Court"
+
+        def hit(doc_id: str, hit_title: str = title) -> open_judgments.SearchResult:
+            return open_judgments.SearchResult(
+                doc_id=doc_id,
+                title=hit_title,
+                court=court,
+                date=None,
+                snippet="",
+                url="",
+            )
+
+        mumbai = "hc:27_1:newas:2017:HCBM010257642017_1_2017-07-13.pdf"
+        kolhapur = "hc:27_1:kolhcdb:2017:HCBM070257642017_1_2017-07-13.pdf"
+        other = "hc:27_1:newas:2012:HCBM010463892011_1_2012-06-21.pdf"
+        hits = open_judgments.SearchResults(
+            [hit(mumbai), hit(kolhapur), hit(other, "MCA/162/2011 of TEHRE")]
+        )
+        hits.broad = True
+        judgment = open_judgments.Judgment(
+            doc_id=mumbai,
+            title=title,
+            court=court,
+            date="2017-07-13",
+            bench="newas",
+            text="",
+            url="",
+        )
+        with (
+            patch.object(corpus, "_fts_available", return_value=True),
+            patch.object(corpus, "_search_fts", AsyncMock(return_value=hits)),
+            patch.object(corpus, "get_judgment", return_value=judgment),
+        ):
+            found = await corpus.search("Pramod Megha")
+            related = await research_tools.find_related_proceedings(mumbai)
+
+        assert [r.doc_id for r in found] == [mumbai, other]
+        assert found.broad is True
+        assert [r["doc_id"] for r in related["results"]] == [other]
+
+    @pytest.mark.asyncio
     async def test_malformed_doc_id_is_rejected(self, corpus):
         result = await research_tools.get_judgment("not-a-real-id")
         assert result["status"] in ("error", "unavailable")

@@ -338,7 +338,14 @@ async def find_related_proceedings(doc_id: str, limit: int = 20) -> Dict[str, An
         }
 
     results = await open_client.search(query=" ".join(parties), limit=limit + 1)
-    filtered = [r.to_dict() for r in results if r.doc_id != str(doc_id)][:limit]
+    # The subject's copy under another bench is the same order, not a related one.
+    own = open_judgments.copy_key(str(doc_id), judgment.court, judgment.title)
+    filtered = [
+        r.to_dict()
+        for r in results
+        if r.doc_id != str(doc_id)
+        and open_judgments.copy_key(r.doc_id, r.court, r.title) != own
+    ][:limit]
 
     return {
         "backend": backend,
