@@ -31,6 +31,7 @@ import os
 import re
 import shutil
 import sqlite3
+import ssl
 import threading
 import time
 from dataclasses import dataclass, field
@@ -640,7 +641,20 @@ class OpenJudgmentsClient:
     def _http_client(self) -> httpx.AsyncClient:
         """Return the shared HTTP client for S3 sync and PDF downloads."""
         if self._http is None:
-            self._http = httpx.AsyncClient(timeout=self.timeout, follow_redirects=True)
+            # bombayhighcourt.gov.in (historical ILR reports) still needs legacy
+            # TLS renegotiation, which OpenSSL 3 refuses by default. Allow it
+            # for that host only; certificates are still verified.
+            legacy = ssl.create_default_context()
+            legacy.options |= ssl.OP_LEGACY_SERVER_CONNECT
+            self._http = httpx.AsyncClient(
+                timeout=self.timeout,
+                follow_redirects=True,
+                mounts={
+                    "https://*bombayhighcourt.gov.in": httpx.AsyncHTTPTransport(
+                        verify=legacy
+                    )
+                },
+            )
         return self._http
 
     async def _get_with_retry(

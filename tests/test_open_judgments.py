@@ -1147,3 +1147,21 @@ class TestShutdown:
             fake_conn.close.assert_called_once()
             fake_http.aclose.assert_awaited_once()
             assert open_judgments._client is None
+
+
+def test_legacy_tls_only_for_bombay_high_court(tmp_path):
+    """Legacy renegotiation is enabled for BHC's site and nowhere else."""
+    import ssl
+
+    httpx = open_judgments.httpx  # the conftest stubs a bare ``import httpx``
+    http = open_judgments.OpenJudgmentsClient(data_path=str(tmp_path))._http_client()
+
+    def legacy(url):
+        ctx = http._transport_for_url(httpx.URL(url))._pool._ssl_context
+        return bool(ctx.options & ssl.OP_LEGACY_SERVER_CONNECT)
+
+    assert legacy("https://bombayhighcourt.gov.in/bhc/libweb/x.pdf")
+    assert legacy("https://www.bombayhighcourt.gov.in/x.pdf")
+    assert not legacy("https://evilbombayhighcourt.gov.in/x.pdf")
+    assert not legacy("https://indian-high-court-judgments.s3.amazonaws.com/x.pdf")
+    assert not legacy("https://www.sci.gov.in/view-pdf/")

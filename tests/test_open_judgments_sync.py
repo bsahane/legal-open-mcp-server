@@ -71,7 +71,9 @@ class FakeClient:
 def _patch_httpx(handler):
     """Patch the httpx module used by open_judgments with a fake."""
     client = FakeClient(handler)
-    fake = SimpleNamespace(AsyncClient=lambda **_kw: client)
+    fake = SimpleNamespace(
+        AsyncClient=lambda **_kw: client, AsyncHTTPTransport=lambda **_kw: None
+    )
     return patch.object(open_judgments, "httpx", fake), client
 
 
