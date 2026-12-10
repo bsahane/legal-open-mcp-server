@@ -285,6 +285,48 @@ class SearchResults(list):
     broad: bool = False
 
 
+# A CNR is state (4) + establishment (2) + serial and year (10). The dataset
+# files some Bombay judgments under two benches (newas and kolhcdb) whose
+# copies differ only in the establishment digits: HCBM01... and HCBM07....
+_PDF_NAME = re.compile(r"([A-Z]{4})\d{2}(\d{10}_\d+_[\d-]+\.pdf)")
+
+
+def copy_key(doc_id: str, court: Optional[str], title: str) -> Any:
+    """Identify a judgment across the benches the dataset files it under.
+
+    Args:
+        doc_id: Open-data identifier.
+        court: Court label.
+        title: Case title.
+
+    Returns:
+        A key equal for two bench copies of one order; the doc_id otherwise.
+    """
+    m = _PDF_NAME.fullmatch(doc_id.rsplit(":", 1)[-1])
+    # Title too, so two different cases sharing a serial number never merge.
+    return (court, title.casefold(), m[1] + m[2]) if m else doc_id
+
+
+def drop_bench_copies(results: List[SearchResult]) -> List[SearchResult]:
+    """Keep the first of each judgment filed under more than one bench.
+
+    Args:
+        results: Hits in ranked order.
+
+    Returns:
+        The same list without the later copies, ``broad`` flag preserved.
+    """
+    seen = set()
+    kept = SearchResults()
+    kept.broad = getattr(results, "broad", False)
+    for r in results:
+        key = copy_key(r.doc_id, r.court, r.title)
+        if key not in seen:
+            seen.add(key)
+            kept.append(r)
+    return kept
+
+
 # Words so common in case titles ("X v. State of Y") that their FTS5 doclists
 # cover most of the corpus; they are checked with LIKE on narrowed candidates.
 _FTS_STOPWORDS = frozenset(
@@ -1509,8 +1551,12 @@ class OpenJudgmentsClient:
             page: Zero-based page number into the ranked result set.
 
         Returns:
-            Ranked search results, most recent first.
+            Ranked search results, most recent first. A judgment the dataset
+            files under two benches appears once.
         """
+        # ponytail: copies are dropped per page, so a page can come back
+        # short and a pair split across a page boundary shows on both. Both
+        # copies tie in ranking, so that is rare; dedupe at index build if not.
         scope = resolve_court(court) or "all"
         offset = max(0, page) * max(0, limit)
 
@@ -1520,7 +1566,7 @@ class OpenJudgmentsClient:
                     scope, query, court, from_date, to_date, judge, limit, offset
                 )
                 if hits is not None:
-                    return hits
+                    return drop_bench_copies(hits)
             except Exception as exc:  # noqa: BLE001 - fall back to LIKE
                 logger.warning("FTS search failed, falling back to LIKE scan: %s", exc)
 
@@ -1563,7 +1609,7 @@ class OpenJudgmentsClient:
             return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
         rows = await asyncio.to_thread(_run)
-        return [self._row_to_result(row) for row in rows]
+        return drop_bench_copies([self._row_to_result(row) for row in rows])
 
     async def _search_fts(
         self,
