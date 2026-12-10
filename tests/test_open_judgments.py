@@ -514,6 +514,30 @@ class TestToolWrappers:
         assert "jurisdiction" in result["passages"][0]["passage"]
 
     @pytest.mark.asyncio
+    async def test_search_within_judgment_ignores_filler_words(self, corpus):
+        # 30 "of"s in the cause title used to fill the 20-passage cap before
+        # the real passage, and "of" matched inside "proof".
+        judgment = open_judgments.Judgment(
+            doc_id="sc:2024:x",
+            title="T",
+            court="Supreme Court of India",
+            date="2024-01-01",
+            bench=None,
+            text=("State of X. " * 30)
+            + ("filler " * 100)
+            + "The burden of proof lies on the plaintiff. Proof is lacking.",
+            url="https://example.invalid/x.pdf",
+        )
+        with patch.object(corpus, "get_judgment", return_value=judgment):
+            result = await research_tools.search_within_judgment(
+                "sc:2024:x", "burden of proof"
+            )
+
+        # One passage: the phrase match, with "Proof" nearby folded into it.
+        assert result["match_count"] == 1
+        assert result["passages"][0]["matched"] == "burden of proof"
+
+    @pytest.mark.asyncio
     async def test_search_within_judgment_explains_no_match(self, corpus):
         judgment = open_judgments.Judgment(
             doc_id="sc:2024:x",

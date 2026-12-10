@@ -29,6 +29,11 @@ from legal_mcp_server.utils.pylogger import get_python_logger
 
 logger = get_python_logger()
 
+# Filler words that match on nearly every line of a judgment.
+_PASSAGE_STOPWORDS = frozenset(
+    "a an and as at be by for from in is of on or the to under was with".split()
+)
+
 __all__ = [
     "SourceUnavailable",
     "CorpusNotSynced",
@@ -414,14 +419,24 @@ async def search_within_judgment(doc_id: str, query: str) -> Dict[str, Any]:
     judgment = await open_client.get_judgment(str(doc_id))
     text = judgment.text
 
-    terms = [t for t in re.split(r"\s+", query.strip()) if t]
+    words = [t for t in re.split(r"\s+", query.strip()) if t]
+    # "of" alone fills the passage cap from the cause title onwards, so filler
+    # words are dropped unless the query is nothing but filler.
+    terms = [w for w in words if w.lower() not in _PASSAGE_STOPWORDS] or words
+    # The whole phrase goes first so it wins over its own words at a position;
+    # \b stops "of" matching inside "proof" while keeping prefix matches.
+    pattern = "|".join(
+        r"\b" + re.escape(t) for t in dict.fromkeys([" ".join(words), *terms])
+    )
     passages: List[Dict[str, Any]] = []
+    covered = -1  # end of the last passage; matches inside it add nothing
 
-    for match in re.finditer(
-        "|".join(re.escape(t) for t in terms), text, re.IGNORECASE
-    ):
+    for match in re.finditer(pattern, text, re.IGNORECASE):
+        if match.end() <= covered:
+            continue
         start = max(0, match.start() - 300)
         end = min(len(text), match.end() + 300)
+        covered = end
         passages.append(
             {
                 "offset": match.start(),
