@@ -232,8 +232,11 @@ def _store(out: sqlite3.Connection, done: List[Any]) -> tuple:
             # not downloaded again on every run.
             chars = len(text) if len(text.strip()) >= MIN_TEXT_CHARS else 0
             meta = {k: v for k, v in row.items() if k not in ("id", "_source")}
-            rowid = out.execute(
-                "INSERT INTO docs (doc_id, court_code, decision_date, chars, row) "
+            # OR IGNORE: two metadata rows can share a doc_id within one batch,
+            # and a concurrent nightly run may have stored it already.
+            cur = out.execute(
+                "INSERT OR IGNORE INTO docs "
+                "(doc_id, court_code, decision_date, chars, row) "
                 "VALUES (?, ?, ?, ?, ?)",
                 (
                     doc_id,
@@ -242,7 +245,10 @@ def _store(out: sqlite3.Connection, done: List[Any]) -> tuple:
                     chars,
                     json.dumps(meta),
                 ),
-            ).lastrowid
+            )
+            if not cur.rowcount:
+                continue
+            rowid = cur.lastrowid
             if chars:
                 out.execute(
                     "INSERT INTO body_fts (rowid, body) VALUES (?, ?)", (rowid, text)

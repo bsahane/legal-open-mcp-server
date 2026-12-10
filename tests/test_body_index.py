@@ -138,6 +138,20 @@ class TestBuild:
             3,
         )
 
+    async def test_duplicate_doc_ids_in_one_batch_are_stored_once(
+        self,
+        corpus,  # noqa: F811
+    ):
+        corpus.build_fts_index()
+        rows = list(body_index._candidates(corpus, ["SC"]))
+        urls = []
+        with (
+            patch.object(body_index, "_candidates", lambda *_a: iter(rows + rows)),
+            patch.object(corpus, "_get_with_retry", side_effect=_http(urls)),
+        ):
+            result = await body_index.build(corpus, workers=1)
+        assert result["total_indexed"] == len(rows)
+
     async def test_cached_pdf_is_used_and_limit_respected(self, corpus):  # noqa: F811
         corpus.build_fts_index()
         doc_id = "hc:27_1:hcbgoa:2024:HCBM05000392_1_2024-04-25.pdf"
